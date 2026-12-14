@@ -1,0 +1,193 @@
+relationships:
+  - sourceEntity:
+      datasetId: order_details-2ess
+      name: order_details
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: orders-2esw
+      name: orders
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: OrderID
+        targetColumn: OrderID
+        sourceColumnId: orderid
+        targetColumnId: orderid
+    name: OrderDetails_Orders
+    description: ''
+    id: orderdetails_orders-mskc
+  - sourceEntity:
+      datasetId: shivam_order_aggregate-mctm
+      name: Shivam_Order_Aggregate
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: customers-2esy
+      name: customers
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: CustomerID
+        targetColumn: CustomerID
+        sourceColumnId: customerid
+        targetColumnId: customerid
+    name: Shivam_Order_Aggregate_customers_relation
+    description: ''
+    id: shivam_order_aggregate_customers_relation-msla
+  - sourceEntity:
+      datasetId: shivam_order_aggregate-mctm
+      name: Shivam_Order_Aggregate
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: products-2esz
+      name: products
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: ProductID
+        targetColumn: ProductID
+        sourceColumnId: productid
+        targetColumnId: productid
+    name: Shivam_Order_Aggregate_products_relation
+    description: ''
+    id: shivam_order_aggregate_products_relation-tdgb
+  - sourceEntity:
+      datasetId: customer_alt_contact-2esv
+      name: customer_alt_contact
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: customers-2esy
+      name: customers
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: CustomerID
+        targetColumn: CustomerID
+        sourceColumnId: customerid
+        targetColumnId: customerid
+    name: customer_alt_contact_customers_relation
+    description: ''
+    id: customer_alt_contact_customers_relation-rjbf
+  - sourceEntity:
+      datasetId: employees-2est
+      name: employees
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: employees-2est
+      name: employees
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: ReportsTo
+        targetColumn: EmployeeID
+        sourceColumnId: reportsto
+        targetColumnId: employeeid
+    name: employees_employees_relation
+    description: ''
+    id: employees_employees_relation-rjbg
+  - sourceEntity:
+      datasetId: order_details-2ess
+      name: order_details
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: categories-2esx
+      name: categories
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: Category
+        targetColumn: CategoryID
+        sourceColumnId: category
+        targetColumnId: categoryid
+    name: order_details_categories_relation
+    description: ''
+    id: order_details_categories_relation-mcuf
+  - sourceEntity:
+      datasetId: order_details-2ess
+      name: order_details
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: products-2esz
+      name: products
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: ProductID
+        targetColumn: ProductID
+        sourceColumnId: productid
+        targetColumnId: productid
+    name: order_details_products_relation
+    description: ''
+    id: order_details_products_relation-lqp7
+  - sourceEntity:
+      datasetId: orders-2esw
+      name: orders
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: customers-2esy
+      name: customers
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: CustomerID
+        targetColumn: CustomerID
+        sourceColumnId: customerid
+        targetColumnId: customerid
+    name: orders_customers_relation
+    description: ''
+    id: orders_customers_relation-tdf9
+  - sourceEntity:
+      datasetId: orders-2esw
+      name: orders
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: employees-2est
+      name: employees
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: EmployeeID
+        targetColumn: EmployeeID
+        sourceColumnId: employeeid
+        targetColumnId: employeeid
+    name: orders_employees_relation
+    description: ''
+    id: orders_employees_relation-msk_
+  - sourceEntity:
+      datasetId: orders-2esw
+      name: orders
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: shippers-2es8
+      name: shippers
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: ShipVia
+        targetColumn: ShipperID
+        sourceColumnId: shipvia
+        targetColumnId: shipperid
+    name: orders_shippers_relation
+    description: ''
+    id: orders_shippers_relation-tdf-
+  - sourceEntity:
+      datasetId: products-2esz
+      name: products
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: categories-2esx
+      name: categories
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: CategoryID
+        targetColumn: CategoryID
+        sourceColumnId: categoryid
+        targetColumnId: categoryid
+    name: products_categories_relation
+    description: ''
+    id: products_categories_relation-tdf_
+  - sourceEntity:
+      datasetId: products-2esz
+      name: products
+      taskId: shivam_transformation_flow-lqo0
+    targetEntity:
+      datasetId: suppliers-2esu
+      name: suppliers
+      taskId: shivam_transformation_flow-lqo0
+    columnRelationships:
+      - sourceColumn: SupplierID
+        targetColumn: SupplierID
+        sourceColumnId: supplierid
+        targetColumnId: supplierid
+    name: products_suppliers_relation
+    description: ''
+    id: products_suppliers_relation-tdga

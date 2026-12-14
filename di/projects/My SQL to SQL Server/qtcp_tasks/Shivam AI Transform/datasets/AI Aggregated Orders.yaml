@@ -1,0 +1,67 @@
+properties:
+  id: ai_aggregated_orders-rjbi
+  name: AI Aggregated Orders
+  inputDatasets:
+    - datasetId: order_details-rjac
+      name: order_details
+      taskId: onboarding_storage-rjz8
+    - datasetId: orders-rjad
+      name: orders
+      taskId: onboarding_storage-rjz8
+  tableDef:
+    columns:
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalType: ''
+        name: CustomerID
+        primaryKeyOrdinal: 1
+        id: customerid
+      - datatype:
+          type: INT4
+          originalType: ''
+        name: ProductID
+        primaryKeyOrdinal: 1
+        id: productid
+      - datatype:
+          type: NUMERIC
+          precision: 38
+          scale: 2
+          originalType: numeric
+          originalTypeFull: NUMERIC(38,2)
+        name: TotalUnitPrice
+        nullable: true
+        id: totalunitprice
+      - datatype:
+          type: INT4
+          originalType: int
+          originalTypeFull: INT
+        name: TotalQuantity
+        nullable: true
+        id: totalquantity
+      - datatype:
+          type: NUMERIC
+          precision: 38
+          scale: 2
+          originalType: numeric
+          originalTypeFull: NUMERIC(38,2)
+        name: TotalDiscount
+        nullable: true
+        id: totaldiscount
+  customDatasetSettings:
+    customSql:
+      expressionStatement: |-
+        SELECT 
+            o.[CustomerID],
+            od.[ProductID],
+            SUM(od.[UnitPrice]) AS [TotalUnitPrice],
+            SUM(od.[Quantity]) AS [TotalQuantity],
+            SUM(od.[Discount]) AS [TotalDiscount]
+        FROM ${order_details} AS od
+        INNER JOIN ${orders} AS o ON od.[OrderID] = o.[OrderID]
+        GROUP BY o.[CustomerID], od.[ProductID]
+      alias:
+        - name: order_details
+          value: '{{ref(project.current.projectId)}}$_$onboarding_storage-rjz8$_$order_details-rjac'
+        - name: orders
+          value: '{{ref(project.current.projectId)}}$_$onboarding_storage-rjz8$_$orders-rjad'

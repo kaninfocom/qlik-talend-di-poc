@@ -1,0 +1,13 @@
+properties:
+  id: shivam_order_aggregate-mctm
+  name: Shivam_Order_Aggregate
+  inputDatasets:
+    - datasetId: order_details-rjac
+      taskId: onboarding_storage-rjz8
+    - datasetId: orders-rjad
+      taskId: onboarding_storage-rjz8
+  transformDatasetSettings: {}
+  dataflowDatasetSettings:
+    dataflowId: '{{id(dataflow, Shivam_Order_Aggregate)}}'
+    targetId: '21abd8d7-4b25-4d0e-8f9b-2a7f17d19f29'
+    dataflowTargetState: VALID

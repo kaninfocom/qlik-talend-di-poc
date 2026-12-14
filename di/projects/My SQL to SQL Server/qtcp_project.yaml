@@ -1,0 +1,11 @@
+properties:
+  exportVersion: '1.0'
+  name: '{{projectName}}'
+  type: DATA_PIPELINE
+  description: shivam_projects
+  platformType: MSSQL
+  platformConnection: '{{platformConnection}}'
+  cloudStagingConnection: '{{cloudStagingConnection}}'
+settings:
+  artifactsNaming:
+    prefixSchema: '{{project.current.prefixSchema}}'

@@ -1,0 +1,12 @@
+properties:
+  name: Shivam Transformation Flow
+  id: shivam_transformation_flow-lqo0
+  type: TRANSFORM
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.shivam_transformation_flow-lqo0.internalSchema}}'
+    taskSchema: '{{task.shivam_transformation_flow-lqo0.taskSchema}}'
+    databaseName: '{{task.shivam_transformation_flow-lqo0.databaseName}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.shivam_transformation_flow-lqo0.warehouseName}}'

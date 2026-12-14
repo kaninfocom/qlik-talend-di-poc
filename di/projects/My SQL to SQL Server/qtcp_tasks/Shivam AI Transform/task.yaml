@@ -1,0 +1,12 @@
+properties:
+  name: Shivam AI Transform
+  id: shivam_ai_transform-msky
+  type: TRANSFORM
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.shivam_ai_transform-msky.internalSchema}}'
+    taskSchema: '{{task.shivam_ai_transform-msky.taskSchema}}'
+    databaseName: '{{task.shivam_ai_transform-msky.databaseName}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.shivam_ai_transform-msky.warehouseName}}'

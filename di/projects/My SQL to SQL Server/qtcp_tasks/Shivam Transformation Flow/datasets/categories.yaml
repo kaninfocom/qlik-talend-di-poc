@@ -1,0 +1,68 @@
+properties:
+  id: categories-2esx
+  name: categories
+  inputDatasets:
+    - datasetId: categories-rjz-
+      name: categories
+      taskId: onboarding_storage-rjz8
+  tableDef:
+    columns:
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: CategoryID
+        primaryKeyOrdinal: 1
+        expression:
+          expressionStatement: ${CategoryID}
+          alias:
+            - name: CategoryID
+              value: CategoryID
+        id: categoryid
+      - datatype:
+          type: WSTRING
+          length: 40
+          originalTypeFull: NVARCHAR(40)
+        name: Picture
+        nullable: true
+        expression:
+          expressionStatement: ${Picture}
+          alias:
+            - name: Picture
+              value: Picture
+        id: picture
+      - datatype:
+          type: WSTRING
+          length: 50
+          originalTypeFull: NVARCHAR(50)
+        name: CategoryName
+        nullable: true
+        expression:
+          expressionStatement: ${CategoryName}
+          alias:
+            - name: CategoryName
+              value: CategoryName
+        id: categoryname
+      - datatype:
+          type: WSTRING
+          length: 1000
+          originalTypeFull: NVARCHAR(1000)
+        name: Description
+        nullable: true
+        expression:
+          expressionStatement: ${Description}
+          alias:
+            - name: Description
+              value: Description
+        id: description
+      - datatype:
+          type: WSTRING
+          length: 45
+          originalTypeFull: NVARCHAR(45)
+        name: categoriescol
+        nullable: true
+        expression:
+          expressionStatement: ${categoriescol}
+          alias:
+            - name: categoriescol
+              value: categoriescol
+        id: categoriescol

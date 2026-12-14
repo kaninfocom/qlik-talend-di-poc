@@ -1,0 +1,6 @@
+properties:
+  id: order_details-rjac
+  name: order_details
+  inputDatasets:
+    - datasetId: order_details
+      taskId: onboarding_landing-rjz7

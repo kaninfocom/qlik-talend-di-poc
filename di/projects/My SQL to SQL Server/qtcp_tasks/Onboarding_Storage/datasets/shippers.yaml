@@ -1,0 +1,6 @@
+properties:
+  id: shippers-rjaf
+  name: shippers
+  inputDatasets:
+    - datasetId: shippers
+      taskId: onboarding_landing-rjz7

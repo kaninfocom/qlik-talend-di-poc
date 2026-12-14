@@ -1,0 +1,123 @@
+properties:
+  id: products-2esz
+  name: products
+  inputDatasets:
+    - datasetId: products-rjae
+      name: products
+      taskId: onboarding_storage-rjz8
+  tableDef:
+    columns:
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: ProductID
+        primaryKeyOrdinal: 1
+        expression:
+          expressionStatement: ${ProductID}
+          alias:
+            - name: ProductID
+              value: ProductID
+        id: productid
+      - datatype:
+          type: WSTRING
+          length: 50
+          originalTypeFull: NVARCHAR(50)
+        name: ProductName
+        nullable: true
+        expression:
+          expressionStatement: ${ProductName}
+          alias:
+            - name: ProductName
+              value: ProductName
+        id: productname
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: SupplierID
+        nullable: true
+        expression:
+          expressionStatement: ${SupplierID}
+          alias:
+            - name: SupplierID
+              value: SupplierID
+        id: supplierid
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: CategoryID
+        nullable: true
+        expression:
+          expressionStatement: ${CategoryID}
+          alias:
+            - name: CategoryID
+              value: CategoryID
+        id: categoryid
+      - datatype:
+          type: WSTRING
+          length: 50
+          originalTypeFull: NVARCHAR(50)
+        name: QuantityPerUnit
+        nullable: true
+        expression:
+          expressionStatement: ${QuantityPerUnit}
+          alias:
+            - name: QuantityPerUnit
+              value: QuantityPerUnit
+        id: quantityperunit
+      - datatype:
+          type: NUMERIC
+          precision: 10
+          scale: 2
+          originalTypeFull: NUMERIC(10,2)
+        name: UnitPrice
+        nullable: true
+        expression:
+          expressionStatement: ${UnitPrice}
+          alias:
+            - name: UnitPrice
+              value: UnitPrice
+        id: unitprice
+      - datatype:
+          type: INT2
+          originalTypeFull: SMALLINT
+        name: UnitsInStock
+        nullable: true
+        expression:
+          expressionStatement: ${UnitsInStock}
+          alias:
+            - name: UnitsInStock
+              value: UnitsInStock
+        id: unitsinstock
+      - datatype:
+          type: INT2
+          originalTypeFull: SMALLINT
+        name: UnitsOnOrder
+        nullable: true
+        expression:
+          expressionStatement: ${UnitsOnOrder}
+          alias:
+            - name: UnitsOnOrder
+              value: UnitsOnOrder
+        id: unitsonorder
+      - datatype:
+          type: INT2
+          originalTypeFull: SMALLINT
+        name: ReorderLevel
+        nullable: true
+        expression:
+          expressionStatement: ${ReorderLevel}
+          alias:
+            - name: ReorderLevel
+              value: ReorderLevel
+        id: reorderlevel
+      - datatype:
+          type: INT1
+          originalTypeFull: SMALLINT
+        name: Discontinued
+        nullable: true
+        expression:
+          expressionStatement: ${Discontinued}
+          alias:
+            - name: Discontinued
+              value: Discontinued
+        id: discontinued

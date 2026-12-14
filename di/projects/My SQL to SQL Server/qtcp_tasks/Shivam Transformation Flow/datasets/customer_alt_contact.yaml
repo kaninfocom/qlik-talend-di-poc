@@ -1,0 +1,45 @@
+properties:
+  id: customer_alt_contact-2esv
+  name: customer_alt_contact
+  inputDatasets:
+    - datasetId: customer_alt_contact-rjz_
+      name: customer_alt_contact
+      taskId: onboarding_storage-rjz8
+  tableDef:
+    columns:
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalTypeFull: NVARCHAR(5)
+        name: CustomerID
+        primaryKeyOrdinal: 1
+        expression:
+          expressionStatement: ${CustomerID}
+          alias:
+            - name: CustomerID
+              value: CustomerID
+        id: customerid
+      - datatype:
+          type: WSTRING
+          length: 10
+          originalTypeFull: NVARCHAR(10)
+        name: AlternateContactType
+        primaryKeyOrdinal: 2
+        expression:
+          expressionStatement: ${AlternateContactType}
+          alias:
+            - name: AlternateContactType
+              value: AlternateContactType
+        id: alternatecontacttype
+      - datatype:
+          type: WSTRING
+          length: 100
+          originalTypeFull: NVARCHAR(100)
+        name: ContactValue
+        nullable: true
+        expression:
+          expressionStatement: ${ContactValue}
+          alias:
+            - name: ContactValue
+              value: ContactValue
+        id: contactvalue

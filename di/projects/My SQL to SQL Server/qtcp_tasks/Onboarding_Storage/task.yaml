@@ -1,0 +1,12 @@
+properties:
+  name: Onboarding_Storage
+  id: onboarding_storage-rjz8
+  type: STORAGE
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.onboarding_storage-rjz8.internalSchema}}'
+    taskSchema: '{{task.onboarding_storage-rjz8.taskSchema}}'
+    databaseName: '{{task.onboarding_storage-rjz8.databaseName}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.onboarding_storage-rjz8.warehouseName}}'

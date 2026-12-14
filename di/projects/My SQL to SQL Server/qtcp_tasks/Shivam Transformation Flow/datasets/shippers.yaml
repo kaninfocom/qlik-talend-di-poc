@@ -1,0 +1,43 @@
+properties:
+  id: shippers-2es8
+  name: shippers
+  inputDatasets:
+    - datasetId: shippers-rjaf
+      name: shippers
+      taskId: onboarding_storage-rjz8
+  tableDef:
+    columns:
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: ShipperID
+        primaryKeyOrdinal: 1
+        expression:
+          expressionStatement: ${ShipperID}
+          alias:
+            - name: ShipperID
+              value: ShipperID
+        id: shipperid
+      - datatype:
+          type: WSTRING
+          length: 50
+          originalTypeFull: NVARCHAR(50)
+        name: CompanyName
+        expression:
+          expressionStatement: ${CompanyName}
+          alias:
+            - name: CompanyName
+              value: CompanyName
+        id: companyname
+      - datatype:
+          type: WSTRING
+          length: 24
+          originalTypeFull: NVARCHAR(24)
+        name: Phone
+        nullable: true
+        expression:
+          expressionStatement: ${Phone}
+          alias:
+            - name: Phone
+              value: Phone
+        id: phone

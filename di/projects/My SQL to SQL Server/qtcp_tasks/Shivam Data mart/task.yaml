@@ -1,0 +1,12 @@
+properties:
+  name: Shivam Data mart
+  id: shivam_data_mart-mslh
+  type: DATAMART
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.shivam_data_mart-mslh.internalSchema}}'
+    taskSchema: '{{task.shivam_data_mart-mslh.taskSchema}}'
+    databaseName: '{{task.shivam_data_mart-mslh.databaseName}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.shivam_data_mart-mslh.warehouseName}}'

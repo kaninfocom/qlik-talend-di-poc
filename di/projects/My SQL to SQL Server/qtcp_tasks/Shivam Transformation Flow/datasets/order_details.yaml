@@ -1,0 +1,90 @@
+properties:
+  id: order_details-2ess
+  name: order_details
+  inputDatasets:
+    - datasetId: order_details-rjac
+      name: order_details
+      taskId: onboarding_storage-rjz8
+  tableDef:
+    columns:
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: odID
+        primaryKeyOrdinal: 1
+        expression:
+          expressionStatement: ${odID}
+          alias:
+            - name: odID
+              value: odID
+        id: odid
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: OrderID
+        nullable: true
+        expression:
+          expressionStatement: ${OrderID}
+          alias:
+            - name: OrderID
+              value: OrderID
+        id: orderid
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: ProductID
+        nullable: true
+        expression:
+          expressionStatement: ${ProductID}
+          alias:
+            - name: ProductID
+              value: ProductID
+        id: productid
+      - datatype:
+          type: NUMERIC
+          precision: 10
+          scale: 2
+          originalTypeFull: NUMERIC(10,2)
+        name: UnitPrice
+        nullable: true
+        expression:
+          expressionStatement: ${UnitPrice}
+          alias:
+            - name: UnitPrice
+              value: UnitPrice
+        id: unitprice
+      - datatype:
+          type: INT2
+          originalTypeFull: SMALLINT
+        name: Quantity
+        nullable: true
+        expression:
+          expressionStatement: ${Quantity}
+          alias:
+            - name: Quantity
+              value: Quantity
+        id: quantity
+      - datatype:
+          type: NUMERIC
+          precision: 10
+          scale: 2
+          originalTypeFull: NUMERIC(10,2)
+        name: Discount
+        nullable: true
+        expression:
+          expressionStatement: ${Discount}
+          alias:
+            - name: Discount
+              value: Discount
+        id: discount
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: Category
+        nullable: true
+        expression:
+          expressionStatement: ${Category}
+          alias:
+            - name: Category
+              value: Category
+        id: category

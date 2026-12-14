@@ -1,0 +1,357 @@
+properties:
+  id: fact_sales-2evi
+  name: Fact_Sales
+  inputDatasets:
+    - datasetId: order_details-2ess
+      name: order_details
+      taskId: shivam_transformation_flow-lqo0
+    - datasetId: orders-2esw
+      name: orders
+      taskId: shivam_transformation_flow-lqo0
+  datasetAttributes:
+    materialized: ON
+    hasStandardViewsWithHeaders: ON
+  tableDef:
+    columns:
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: odID
+        primaryKeyOrdinal: 1
+        id: odid
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: OrderID
+        nullable: true
+        id: orderid
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: ProductID
+        nullable: true
+        id: productid
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: NUMERIC
+          precision: 10
+          scale: 2
+          originalTypeFull: NUMERIC(10,2)
+        name: UnitPrice
+        nullable: true
+        id: unitprice
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: INT2
+          originalTypeFull: SMALLINT
+        name: Quantity
+        nullable: true
+        id: quantity
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: NUMERIC
+          precision: 10
+          scale: 2
+          originalTypeFull: NUMERIC(10,2)
+        name: Discount
+        nullable: true
+        id: discount
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: Category
+        nullable: true
+        id: category
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalTypeFull: NVARCHAR(5)
+        name: CustomerID
+        nullable: true
+        id: orderdetails_orders-mskc$_$customerid
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: EmployeeID
+        nullable: true
+        id: orderdetails_orders-mskc$_$employeeid
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: DATE
+          originalTypeFull: DATE
+        name: OrderDate
+        nullable: true
+        id: orderdetails_orders-mskc$_$orderdate
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: DATE
+          originalTypeFull: DATE
+        name: RequiredDate
+        nullable: true
+        id: orderdetails_orders-mskc$_$requireddate
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: DATE
+          originalTypeFull: DATE
+        name: ShippedDate
+        nullable: true
+        id: orderdetails_orders-mskc$_$shippeddate
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: INT4
+          originalTypeFull: INT
+        name: ShipVia
+        nullable: true
+        id: orderdetails_orders-mskc$_$shipvia
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: NUMERIC
+          precision: 10
+          scale: 2
+          originalTypeFull: NUMERIC(10,2)
+        name: Freight
+        nullable: true
+        id: orderdetails_orders-mskc$_$freight
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalTypeFull: NVARCHAR(5)
+        name: ShipName
+        nullable: true
+        id: orderdetails_orders-mskc$_$shipname
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalTypeFull: NVARCHAR(5)
+        name: ShipAddress
+        nullable: true
+        id: orderdetails_orders-mskc$_$shipaddress
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalTypeFull: NVARCHAR(5)
+        name: ShipCity
+        nullable: true
+        id: orderdetails_orders-mskc$_$shipcity
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalTypeFull: NVARCHAR(5)
+        name: ShipRegion
+        nullable: true
+        id: orderdetails_orders-mskc$_$shipregion
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalTypeFull: NVARCHAR(5)
+        name: ShipPostalCode
+        nullable: true
+        id: orderdetails_orders-mskc$_$shippostalcode
+        properties:
+          documentMetadata: false
+      - datatype:
+          type: WSTRING
+          length: 5
+          originalTypeFull: NVARCHAR(5)
+        name: ShipCountry
+        nullable: true
+        id: orderdetails_orders-mskc$_$shipcountry
+        properties:
+          documentMetadata: false
+  factDatasetSettings:
+    type: TRANSACTIONAL
+    rootDataEntityId:
+      datasetId: order_details-2ess
+      name: order_details
+      taskId: shivam_transformation_flow-lqo0
+    entityRelationshipPath:
+      - orderdetails_orders-mskc
+    factDimension:
+      - name: dim_Customers
+        dimension:
+          type: NONE
+          datasetId: dim_customers-tdgd
+          taskId: shivam_data_mart-mslh
+        dimensionRelationshipPath: orderdetails_orders-mskc$_$orders_customers_relation-tdf9
+        dimensionRelationshipPathDisplayName: OrderDetails_Orders:orders_customers_relation
+        dimensionRelationshipPathShortName: ''
+      - name: Dim_Products
+        dimension:
+          type: NONE
+          datasetId: dim_products-mslj
+          taskId: shivam_data_mart-mslh
+        dimensionRelationshipPath: order_details_products_relation-lqp7
+        dimensionRelationshipPathDisplayName: order_details_products_relation
+        dimensionRelationshipPathShortName: ''
+    mapping:
+      columns:
+        - columnName: odID
+          type: ROOT_PK
+          expression:
+            expressionStatement: ${odID}
+            alias:
+              - name: odID
+                value: odID
+        - columnName: OrderID
+          type: NONE
+          expression:
+            expressionStatement: ${OrderID}
+            alias:
+              - name: OrderID
+                value: OrderID
+        - columnName: ProductID
+          type: NONE
+          expression:
+            expressionStatement: ${ProductID}
+            alias:
+              - name: ProductID
+                value: ProductID
+        - columnName: UnitPrice
+          type: NONE
+          expression:
+            expressionStatement: ${UnitPrice}
+            alias:
+              - name: UnitPrice
+                value: UnitPrice
+        - columnName: Quantity
+          type: NONE
+          expression:
+            expressionStatement: ${Quantity}
+            alias:
+              - name: Quantity
+                value: Quantity
+        - columnName: Discount
+          type: NONE
+          expression:
+            expressionStatement: ${Discount}
+            alias:
+              - name: Discount
+                value: Discount
+        - columnName: Category
+          type: NONE
+          expression:
+            expressionStatement: ${Category}
+            alias:
+              - name: Category
+                value: Category
+        - columnName: CustomerID
+          type: NONE
+          expression:
+            expressionStatement: ${CustomerID}
+            alias:
+              - name: CustomerID
+                value: orderdetails_orders-mskc$_$CustomerID
+        - columnName: EmployeeID
+          type: NONE
+          expression:
+            expressionStatement: ${EmployeeID}
+            alias:
+              - name: EmployeeID
+                value: orderdetails_orders-mskc$_$EmployeeID
+        - columnName: OrderDate
+          type: NONE
+          expression:
+            expressionStatement: ${OrderDate}
+            alias:
+              - name: OrderDate
+                value: orderdetails_orders-mskc$_$OrderDate
+        - columnName: RequiredDate
+          type: NONE
+          expression:
+            expressionStatement: ${RequiredDate}
+            alias:
+              - name: RequiredDate
+                value: orderdetails_orders-mskc$_$RequiredDate
+        - columnName: ShippedDate
+          type: NONE
+          expression:
+            expressionStatement: ${ShippedDate}
+            alias:
+              - name: ShippedDate
+                value: orderdetails_orders-mskc$_$ShippedDate
+        - columnName: ShipVia
+          type: NONE
+          expression:
+            expressionStatement: ${ShipVia}
+            alias:
+              - name: ShipVia
+                value: orderdetails_orders-mskc$_$ShipVia
+        - columnName: Freight
+          type: NONE
+          expression:
+            expressionStatement: ${Freight}
+            alias:
+              - name: Freight
+                value: orderdetails_orders-mskc$_$Freight
+        - columnName: ShipName
+          type: NONE
+          expression:
+            expressionStatement: ${ShipName}
+            alias:
+              - name: ShipName
+                value: orderdetails_orders-mskc$_$ShipName
+        - columnName: ShipAddress
+          type: NONE
+          expression:
+            expressionStatement: ${ShipAddress}
+            alias:
+              - name: ShipAddress
+                value: orderdetails_orders-mskc$_$ShipAddress
+        - columnName: ShipCity
+          type: NONE
+          expression:
+            expressionStatement: ${ShipCity}
+            alias:
+              - name: ShipCity
+                value: orderdetails_orders-mskc$_$ShipCity
+        - columnName: ShipRegion
+          type: NONE
+          expression:
+            expressionStatement: ${ShipRegion}
+            alias:
+              - name: ShipRegion
+                value: orderdetails_orders-mskc$_$ShipRegion
+        - columnName: ShipPostalCode
+          type: NONE
+          expression:
+            expressionStatement: ${ShipPostalCode}
+            alias:
+              - name: ShipPostalCode
+                value: orderdetails_orders-mskc$_$ShipPostalCode
+        - columnName: ShipCountry
+          type: NONE
+          expression:
+            expressionStatement: ${ShipCountry}
+            alias:
+              - name: ShipCountry
+                value: orderdetails_orders-mskc$_$ShipCountry
+    subtype: MODEL_BASED
+    materializedSource: false

@@ -1,0 +1,27 @@
+properties:
+  id: employees
+  name: employees
+transformations:
+  columnTransformations:
+    - action: DROP
+      columnName: Notes
+    - action: ADD
+      columnName: FullName
+      newDataType:
+        type: STRING
+        length: 50
+        precision: 0
+        scale: 0
+        originalTypeFull: ''
+      expression:
+        expressionStatement: ${FirstName}||' '||${LastName}
+        alias:
+          - name: FirstName
+            value: firstname
+          - name: LastName
+            value: lastname
+      addedColumnId: '0b1787eb-b8c8-4b68-a969-7ca3e0ccd58b'
+sourceTable:
+  schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+  type: TABLE
+  name: employees

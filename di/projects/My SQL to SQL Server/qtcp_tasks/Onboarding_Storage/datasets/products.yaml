@@ -1,0 +1,6 @@
+properties:
+  id: products-rjae
+  name: products
+  inputDatasets:
+    - datasetId: products
+      taskId: onboarding_landing-rjz7

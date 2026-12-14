@@ -1,0 +1,29 @@
+sourceConnection: '{{task.onboarding_landing-rjz7.sourceConnection}}'
+explicitlySelected:
+  - name: categories
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE
+  - name: customer_alt_contact
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE
+  - name: customers
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE
+  - name: employees
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE
+  - name: order_details
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE
+  - name: orders
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE
+  - name: products
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE
+  - name: shippers
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE
+  - name: suppliers
+    schema: '{{task.onboarding_landing-rjz7:null$_$sales.schema}}'
+    type: TABLE

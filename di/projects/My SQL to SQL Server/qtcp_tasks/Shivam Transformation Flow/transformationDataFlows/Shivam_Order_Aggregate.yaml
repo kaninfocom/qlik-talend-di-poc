@@ -1,0 +1,288 @@
+name: Shivam_Order_Aggregate
+description: ''
+context:
+  projectId: '{{ref(project.current.projectId)}}'
+  dataAppId: shivam_transformation_flow-lqo0
+graph: |-
+  {
+    "nodes": [
+      {
+        "type": "source",
+        "id": "df8d4724-c4f0-4325-961b-806a335b2f3b",
+        "label": "order_details",
+        "graphical": {
+          "position": {
+            "x": 80,
+            "y": 40
+          },
+          "icon": "dataset-icon"
+        },
+        "handles": {
+          "incoming": [],
+          "outgoing": [
+            {
+              "id": "fbeb779e-0e0a-45eb-9150-fd8a14ab79f0",
+              "type": "DEFAULT"
+            }
+          ]
+        },
+        "component": {
+          "type": "qcdiDataEntitySource",
+          "label": "Input dataset",
+          "properties": {
+            "dataEntity": {
+              "projectId": "{{ref(project.current.projectId)}}",
+              "dataAppId": "onboarding_storage-rjz8",
+              "entityId": "order_details-rjac"
+            },
+            "configuration": {
+              "name": "order_details"
+            }
+          }
+        }
+      },
+      {
+        "type": "source",
+        "id": "2b536de0-70f4-4091-b93c-32f0721dacef",
+        "label": "orders",
+        "graphical": {
+          "position": {
+            "x": 80,
+            "y": 200
+          },
+          "icon": "dataset-icon"
+        },
+        "handles": {
+          "incoming": [],
+          "outgoing": [
+            {
+              "id": "a20e09ee-c46e-4172-88b5-f38445beedbc",
+              "type": "DEFAULT"
+            }
+          ]
+        },
+        "component": {
+          "type": "qcdiDataEntitySource",
+          "label": "Input dataset",
+          "properties": {
+            "dataEntity": {
+              "projectId": "{{ref(project.current.projectId)}}",
+              "dataAppId": "onboarding_storage-rjz8",
+              "entityId": "orders-rjad"
+            },
+            "configuration": {
+              "name": "orders"
+            }
+          }
+        }
+      },
+      {
+        "type": "target",
+        "id": "21abd8d7-4b25-4d0e-8f9b-2a7f17d19f29",
+        "label": "Shivam_Order_Aggregate",
+        "graphical": {
+          "position": {
+            "x": 760,
+            "y": 120
+          },
+          "icon": "dataset-icon"
+        },
+        "handles": {
+          "incoming": [
+            {
+              "id": "76018385-4779-4986-9807-2dc870d2ec66",
+              "type": "DEFAULT"
+            }
+          ],
+          "outgoing": []
+        },
+        "component": {
+          "type": "qcdiDataEntityTarget",
+          "label": "Output dataset",
+          "properties": {
+            "configuration": {
+              "name": "Shivam_Order_Aggregate",
+              "settings": {
+                "materialized": "INHERIT",
+                "createConsumptionViews": "INHERIT",
+                "hasHistory": "INHERIT",
+                "incremental": false
+              },
+              "overridenColumnsConfiguration": [
+                {
+                  "name": "CustomerID",
+                  "nullable": false,
+                  "primaryKeyOrdinal": 1
+                },
+                {
+                  "name": "ProductID",
+                  "nullable": false,
+                  "primaryKeyOrdinal": 1
+                },
+                {
+                  "name": "Purchased_Quantity",
+                  "nullable": true,
+                  "primaryKeyOrdinal": 0
+                },
+                {
+                  "name": "Average_Discount",
+                  "nullable": true,
+                  "primaryKeyOrdinal": 0
+                },
+                {
+                  "name": "Average_UnitPrice",
+                  "nullable": true,
+                  "primaryKeyOrdinal": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "type": "processor",
+        "id": "c841abff-e8e0-4486-8ee1-c92fe77e30eb",
+        "label": "Join 1",
+        "graphical": {
+          "position": {
+            "x": 280,
+            "y": 120
+          },
+          "icon": "union-processor"
+        },
+        "handles": {
+          "incoming": [
+            {
+              "id": "50b4106b-0825-417a-b0a3-0d6fb6b6771c",
+              "type": "DEFAULT"
+            },
+            {
+              "id": "d29cf65e-735b-4023-b465-49d38552cdb0",
+              "type": "LOOKUP"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "4ebdc30e-56a0-41fa-84d8-6178ae10df17",
+              "type": "DEFAULT"
+            }
+          ]
+        },
+        "component": {
+          "type": "join",
+          "label": "Join",
+          "properties": {
+            "tckType": "cHJvY2Vzc2luZy1iZWFtI1Byb2Nlc3NpbmcjSm9pbjI",
+            "configuration": {
+              "joinFunction": "INNER_JOIN",
+              "conditions": [
+                {
+                  "leftKey": "OrderID",
+                  "rightKey": "OrderID",
+                  "keepBothKeysInOutput": false,
+                  "$leftKey_name": "OrderID",
+                  "$rightKey_name": "OrderID"
+                }
+              ],
+              "$state": "CONFIGURED",
+              "$joinFunction_name": "Inner join"
+            }
+          }
+        }
+      },
+      {
+        "type": "processor",
+        "id": "f8e183bf-8602-4080-95f4-6e47f1cb68ae",
+        "label": "Aggregate 1",
+        "graphical": {
+          "position": {
+            "x": 480,
+            "y": 200
+          },
+          "icon": "aggregate-processor"
+        },
+        "handles": {
+          "incoming": [
+            {
+              "id": "e129e0eb-6214-4cf5-a490-3845791cade7",
+              "type": "DEFAULT"
+            }
+          ],
+          "outgoing": [
+            {
+              "id": "254c6c16-86b8-454d-a170-f920228de297",
+              "type": "DEFAULT"
+            }
+          ]
+        },
+        "component": {
+          "type": "aggregate",
+          "label": "Aggregate",
+          "properties": {
+            "tckType": "cHJvY2Vzc2luZy1iZWFtI1Byb2Nlc3NpbmcjQWdncmVnYXRl",
+            "configuration": {
+              "groupBy": [
+                {
+                  "fieldPath": "CustomerID",
+                  "isClosed": true,
+                  "$fieldPath_name": "CustomerID"
+                },
+                {
+                  "fieldPath": "ProductID",
+                  "$fieldPath_name": "ProductID"
+                }
+              ],
+              "operations": [
+                {
+                  "operation": "SUM",
+                  "fieldPath": "Quantity",
+                  "outputFieldPath": "Purchased_Quantity",
+                  "$fieldPath_name": "Quantity",
+                  "isClosed": true
+                },
+                {
+                  "operation": "AVG",
+                  "fieldPath": "Discount",
+                  "outputFieldPath": "Average_Discount",
+                  "$fieldPath_name": "Discount",
+                  "$operation_name": "Average",
+                  "isClosed": true
+                },
+                {
+                  "operation": "AVG",
+                  "fieldPath": "UnitPrice",
+                  "outputFieldPath": "Average_UnitPrice",
+                  "$operation_name": "Average",
+                  "$fieldPath_name": "UnitPrice"
+                }
+              ],
+              "$state": "CONFIGURED"
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "reactflow__edge-df8d4724-c4f0-4325-961b-806a335b2f3bfbeb779e-0e0a-45eb-9150-fd8a14ab79f0-c841abff-e8e0-4486-8ee1-c92fe77e30eb50b4106b-0825-417a-b0a3-0d6fb6b6771c",
+        "sourceHandle": "fbeb779e-0e0a-45eb-9150-fd8a14ab79f0",
+        "targetHandle": "50b4106b-0825-417a-b0a3-0d6fb6b6771c"
+      },
+      {
+        "id": "reactflow__edge-2b536de0-70f4-4091-b93c-32f0721dacefa20e09ee-c46e-4172-88b5-f38445beedbc-c841abff-e8e0-4486-8ee1-c92fe77e30ebd29cf65e-735b-4023-b465-49d38552cdb0",
+        "sourceHandle": "a20e09ee-c46e-4172-88b5-f38445beedbc",
+        "targetHandle": "d29cf65e-735b-4023-b465-49d38552cdb0"
+      },
+      {
+        "id": "reactflow__edge-c841abff-e8e0-4486-8ee1-c92fe77e30eb4ebdc30e-56a0-41fa-84d8-6178ae10df17-f8e183bf-8602-4080-95f4-6e47f1cb68aee129e0eb-6214-4cf5-a490-3845791cade7",
+        "sourceHandle": "4ebdc30e-56a0-41fa-84d8-6178ae10df17",
+        "targetHandle": "e129e0eb-6214-4cf5-a490-3845791cade7"
+      },
+      {
+        "id": "reactflow__edge-f8e183bf-8602-4080-95f4-6e47f1cb68ae254c6c16-86b8-454d-a170-f920228de297-21abd8d7-4b25-4d0e-8f9b-2a7f17d19f2976018385-4779-4986-9807-2dc870d2ec66",
+        "sourceHandle": "254c6c16-86b8-454d-a170-f920228de297",
+        "targetHandle": "76018385-4779-4986-9807-2dc870d2ec66"
+      }
+    ]
+  }
+modelVersion: '1.0.0'
