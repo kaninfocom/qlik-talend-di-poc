@@ -1,0 +1,7 @@
+FROM rockylinux:9
+RUN dnf -y update && \
+    dnf -y install systemd python3 unixODBC tar gzip procps-ng wget && \
+    dnf clean all && \
+    useradd --create-home --shell /bin/bash qlikgw
+USER qlikgw
+CMD ["/usr/sbin/init"]
