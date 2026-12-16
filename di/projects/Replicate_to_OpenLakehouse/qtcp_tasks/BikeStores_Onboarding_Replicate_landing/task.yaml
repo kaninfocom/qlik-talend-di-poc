@@ -1,0 +1,7 @@
+properties:
+  name: BikeStores_Onboarding_Replicate_landing
+  id: bikestores_onboarding_replicate_landing-3kru
+  type: REPLICATE_LANDING
+settings:
+  taskRuntime:
+    lakehouseClusterId: '{{task.bikestores_onboarding_replicate_landing-3kru.lakehouseCluster}}'

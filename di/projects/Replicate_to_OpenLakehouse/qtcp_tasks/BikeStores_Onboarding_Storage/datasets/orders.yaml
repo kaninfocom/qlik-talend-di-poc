@@ -1,0 +1,6 @@
+properties:
+  id: orders-3kry
+  name: orders
+  inputDatasets:
+    - datasetId: orders
+      taskId: bikestores_onboarding_replicate_landing-3kru

@@ -1,0 +1,12 @@
+properties:
+  name: BikeStores_Onboarding_Storage
+  id: bikestores_onboarding_storage-3krv
+  type: LAKEHOUSE_STORAGE
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.bikestores_onboarding_storage-3krv.internalSchema}}'
+    taskSchema: '{{task.bikestores_onboarding_storage-3krv.taskSchema}}'
+  catalogIntegration:
+    publishDatasets: true
+  taskRuntime:
+    lakehouseCluster: '{{task.bikestores_onboarding_storage-3krv.lakehouseCluster}}'

@@ -1,0 +1,5 @@
+sourceConnection: '{{task.bikestores_onboarding_replicate_landing-3kru.sourceConnection}}'
+rootDirectoryPath: '{{task.bikestores_onboarding_replicate_landing-3kru.rootDirectoryPath}}'
+includePatterns:
+  - tablePattern: '%'
+    schemaPattern: '{{task.bikestores_onboarding_replicate_landing-3kru:null$_$%.schemaPattern}}'

@@ -1,0 +1,6 @@
+properties:
+  id: order_items-bv53
+  name: order_items
+  inputDatasets:
+    - datasetId: order_items-3krx
+      taskId: bikestores_onboarding_storage-3krv

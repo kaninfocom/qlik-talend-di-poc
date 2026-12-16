@@ -1,0 +1,33 @@
+{
+  "variables": {
+    "cloudStagingConnection": "",
+    "platformConnection": "",
+    "projectName": "",
+    "project.current.prefixSchema": "",
+    "task.bikestores_onboarding_replicate_landing-3kru.lakehouseCluster": "",
+    "task.bikestores_onboarding_replicate_landing-3kru.rootDirectoryPath": "",
+    "task.bikestores_onboarding_replicate_landing-3kru.sourceConnection": "",
+    "task.bikestores_onboarding_replicate_landing-3kru:null$_$%.schemaPattern": "",
+    "task.bikestores_onboarding_replicate_landing-3kru:null$_$production.schema": "",
+    "task.bikestores_onboarding_replicate_landing-3kru:null$_$sales.schema": "",
+    "task.bikestores_onboarding_storage-3krv.internalSchema": "",
+    "task.bikestores_onboarding_storage-3krv.lakehouseCluster": "",
+    "task.bikestores_onboarding_storage-3krv.taskSchema": "",
+    "task.mirror_to_snowflake-3kre.databaseName": "",
+    "task.mirror_to_snowflake-3kre.internalSchema": "",
+    "task.mirror_to_snowflake-3kre.snowflakeExternalVolume": "",
+    "task.mirror_to_snowflake-3kre.snowflakeOpenCatalog": "",
+    "task.mirror_to_snowflake-3kre.targetConnection": "",
+    "task.mirror_to_snowflake-3kre.taskSchema": "",
+    "task.mirror_to_snowflake-3kre.warehouseName": ""
+  },
+  "connectionProperties": {
+    "task.bikestores_onboarding_replicate_landing-3kru.sourceConnection": {
+      "type": "external_data_provider",
+      "kindId": "sourcestreaming:amazon-s3"
+    },
+    "task.mirror_to_snowflake-3kre.targetConnection": {
+      "type": "reptgt_qdisnowflake"
+    }
+  }
+}

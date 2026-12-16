@@ -1,0 +1,6 @@
+properties:
+  id: products-bv55
+  name: products
+  inputDatasets:
+    - datasetId: products-3krz
+      taskId: bikestores_onboarding_storage-3krv

@@ -1,0 +1,18 @@
+properties:
+  id: customers-3krw
+  name: customers
+  inputDatasets:
+    - datasetId: customers
+      taskId: bikestores_onboarding_replicate_landing-3kru
+transformations:
+  columnTransformations:
+    - action: KEEP
+      columnName: zip_code
+      newColumnName: zip_code
+      newDataType:
+        type: UNSPECIFIED
+        length: 10
+        precision: 0
+        scale: 0
+        originalTypeFull: ''
+      nullable: false

@@ -1,0 +1,6 @@
+properties:
+  id: customers-bv52
+  name: customers
+  inputDatasets:
+    - datasetId: customers-3krw
+      taskId: bikestores_onboarding_storage-3krv

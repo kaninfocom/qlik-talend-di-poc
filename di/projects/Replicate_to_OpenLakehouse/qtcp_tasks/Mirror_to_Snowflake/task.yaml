@@ -1,0 +1,20 @@
+properties:
+  name: Mirror_to_Snowflake
+  id: mirror_to_snowflake-3kre
+  type: LAKEHOUSE_MIRROR
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.mirror_to_snowflake-3kre.internalSchema}}'
+    taskSchema: '{{task.mirror_to_snowflake-3kre.taskSchema}}'
+    databaseName: '{{task.mirror_to_snowflake-3kre.databaseName}}'
+  catalogIntegration:
+    publishDatasets: true
+  platformConfig:
+    platformType: SNOWFLAKE
+    connection: '{{task.mirror_to_snowflake-3kre.targetConnection}}'
+    snowflakeIcebergSettings:
+      snowflakeExternalVolume: '{{task.mirror_to_snowflake-3kre.snowflakeExternalVolume}}'
+      snowflakeCatalogIntegration: '{{task.mirror_to_snowflake-3kre.snowflakeOpenCatalog}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.mirror_to_snowflake-3kre.warehouseName}}'
