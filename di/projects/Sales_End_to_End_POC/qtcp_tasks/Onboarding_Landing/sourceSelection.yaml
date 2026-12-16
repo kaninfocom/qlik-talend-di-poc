@@ -1,0 +1,14 @@
+sourceConnection: '{{task.onboarding_landing-rpec.sourceConnection}}'
+explicitlySelected:
+  - name: customers
+    schema: '{{task.onboarding_landing-rpec:null$_$public.schema}}'
+    type: TABLE
+  - name: order_details
+    schema: '{{task.onboarding_landing-rpec:null$_$public.schema}}'
+    type: TABLE
+  - name: orders
+    schema: '{{task.onboarding_landing-rpec:null$_$public.schema}}'
+    type: TABLE
+  - name: products
+    schema: '{{task.onboarding_landing-rpec:null$_$public.schema}}'
+    type: TABLE

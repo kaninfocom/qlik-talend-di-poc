@@ -1,0 +1,6 @@
+properties:
+  id: customers-rpef
+  name: customers
+  inputDatasets:
+    - datasetId: customers
+      taskId: onboarding_landing-rpec

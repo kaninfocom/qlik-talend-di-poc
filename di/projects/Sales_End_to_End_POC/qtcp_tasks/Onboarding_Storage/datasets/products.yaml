@@ -1,0 +1,6 @@
+properties:
+  id: products-rpei
+  name: products
+  inputDatasets:
+    - datasetId: products
+      taskId: onboarding_landing-rpec

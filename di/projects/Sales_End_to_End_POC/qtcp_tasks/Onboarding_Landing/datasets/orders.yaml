@@ -1,0 +1,21 @@
+properties:
+  id: orders
+  name: orders
+transformations:
+  columnTransformations:
+    - action: ADD
+      columnName: order_comment
+      newDataType:
+        type: STRING
+        length: 100
+        precision: 0
+        scale: 0
+        originalTypeFull: ''
+      expression:
+        expressionStatement: ''
+        alias: []
+      addedColumnId: '6ef9ff91-d4b2-47ef-a664-1a4a5cdccec0'
+sourceTable:
+  schema: '{{task.onboarding_landing-rpec:null$_$public.schema}}'
+  type: TABLE
+  name: orders

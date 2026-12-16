@@ -1,0 +1,12 @@
+properties:
+  name: Onboarding_Storage
+  id: onboarding_storage-rped
+  type: STORAGE
+settings:
+  artifactsLocation:
+    internalSchema: '{{task.onboarding_storage-rped.internalSchema}}'
+    taskSchema: '{{task.onboarding_storage-rped.taskSchema}}'
+    databaseName: '{{task.onboarding_storage-rped.databaseName}}'
+  taskRuntime:
+    warehouseSelection:
+      warehouseName: '{{task.onboarding_storage-rped.warehouseName}}'
